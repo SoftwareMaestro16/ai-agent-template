@@ -1,0 +1,76 @@
+🌐 Smart Contract Development on TON
+
+Smart contracts are self‑executing programs that run on a blockchain according to coded rules — they power decentralized applications (dApps), token logic, governance systems, games, DeFi protocols, and more. On TON (The Open Network), smart contracts are compiled to run on the TON Virtual Machine (TVM), which executes code efficiently across the network.
+
+🧠 Programming Languages for TON
+
+TON supports several languages for writing smart contracts. They vary in abstraction level, ease of use, and how much control they give you over low‑level details.
+
+🔹 Tolk – The Main Language
+
+Tolk is the new primary language for TON smart contracts and is actively supported by the ecosystem. It offers a modern, statically‑typed syntax inspired by languages like TypeScript, Rust, and Kotlin, while still compiling efficiently to TVM code. Tolk replaces older languages in most development workflows and is designed to reduce gas usage by up to ~40% compared to older approaches like FunC.
+
+Key points:
+- Modern syntax, high readability
+- Strong static type system
+- Automatic cell serialization and message handling
+- Lower gas and better tooling support
+
+🔸 Tact – Ergonomic and Developer‑Friendly
+
+Tact is another language aimed at making smart contracts easier to write and understand. It features TypeScript‑like syntax and powerful built‑in constructs to streamline common tasks like message routing, maps, and serialization. Tact is widely used in the TON ecosystem and has strong tooling support, including IDE plugins and formatters.
+
+Key points:
+- TypeScript‑style syntax and clarity
+- Rich standard library and tools
+- Good for complex logic and rapid prototyping
+
+⚙️ FunC – Legacy Language
+
+FunC was historically the main language for TON smart contracts and is closer to low‑level languages like C. While FunC is considered legacy in the current ecosystem, many existing contracts and standards are written in it. There are still tools for FunC and converters to migrate to Tolk.
+
+Key points:
+- C‑like syntax, more manual control
+- Useful for understanding older contracts
+- Basis for Tolk's design
+
+🧩 Other Support Languages
+
+There are also tools and languages like Fift, which can be used for low‑level scripts and debugging, but they're less common for everyday contract writing compared to Tolk or Tact.
+
+🛠 Developer Tools & Workflow
+
+To build TON smart contracts, developers typically use:
+
+• Blueprint
+A development environment that scaffolds projects, provides templates, and integrates testing and deployment tools. You can initialize projects with commands like:
+
+npm create ton@latest
+
+and then pick templates for Tolk, Tact, or other languages.
+
+• IDE Plugins
+Extensions for editors (VS Code, JetBrains, Vim, etc.) provide syntax highlighting, code navigation, and autocompletion for smart contract languages.
+
+• SDKs
+Beyond writing contracts, SDKs in Python and JavaScript/TypeScript help you test, deploy, and interact with contracts from off‑chain applications.
+
+🚀 How to Start Developing
+
+1. Set up your environment with Node.js or Python and install Blueprint.
+2. Create a project using a template (e.g., Tolk or Tact).
+3. Write your contract in the chosen language.
+4. Test locally using emulators or local sandboxes.
+5. Deploy to TON testnets or mainnet.
+
+This workflow makes TON smart contract development accessible to developers familiar with modern programming practices, while still efficient and performant on‑chain.
+
+📌 Summary
+
+TON's smart contract ecosystem offers a choice of languages tailored to different developer needs:
+
+- Tolk — the modern, recommended language with strong performance and readability.
+- Tact — highly ergonomic, great for complex logic and rapid development.
+- FunC — legacy but useful for legacy projects and deep control.
+
+Combined with robust tooling and SDKs, TON provides a flexible and evolving environment for building a wide range of decentralized applications.
