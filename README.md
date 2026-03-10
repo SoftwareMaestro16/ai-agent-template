@@ -153,7 +153,7 @@ from agent import Agent
 agent = Agent()
 
 # Agent automatically uses knowledge base
-response = agent.chat("What is Tolk?", thread_id="user_1")
+response = agent.chat("What is Tolk in TON?", thread_id="user_1")
 print(response['answer'])
 ```
 
