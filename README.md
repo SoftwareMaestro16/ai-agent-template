@@ -1,204 +1,204 @@
 # 🤖 AI Agent Template
 
-Готовый шаблон для создания AI агентов с использованием LangChain и LangGraph. Простая модульная архитектура, которую легко адаптировать под свои задачи.
+Ready-to-use template for creating AI agents with LangChain and LangGraph. Simple modular architecture that's easy to adapt to your needs.
 
-## ✨ Возможности
+## ✨ Features
 
-- ✅ Модульная архитектура (легко расширять)
-- ✅ Готовые инструменты (tools) для агента
-- ✅ Память разговора между сессиями
-- ✅ RAG система для работы с базой знаний
-- ✅ Подробные комментарии на русском
-- ✅ Готов к использованию из коробки
+- ✅ Modular architecture (easy to extend)
+- ✅ Ready-made tools for the agent
+- ✅ Conversation memory between sessions
+- ✅ RAG system for knowledge base
+- ✅ Detailed comments in Russian
+- ✅ Ready to use out of the box
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
-├── config.py          # Конфигурация агента
-├── tools.py           # Инструменты (tools) для агента
-├── agent.py           # Главный класс агента
-├── main.py            # Интерактивный интерфейс
-├── knowledge.txt      # База знаний для RAG
-├── .env.example       # Пример файла с переменными окружения
-└── requirements.txt   # Зависимости Python
+├── config.py          # Agent configuration
+├── tools.py           # Tools for the agent
+├── agent.py           # Main agent class
+├── main.py            # Interactive interface
+├── knowledge.txt      # Knowledge base for RAG
+├── .env.example       # Example environment variables file
+└── requirements.txt   # Python dependencies
 ```
 
-## 🚀 Быстрый старт
+## 🚀 Quick Start
 
-### 1. Клонируйте репозиторий
+### 1. Clone the repository
 
 ```bash
 git clone git@github.com:SoftwareMaestro16/ai-agent-template.git
 cd ai-agent-template
 ```
 
-### 2. Установите зависимости
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Настройте API ключ
+### 3. Configure API key
 
-Скопируйте `.env.example` в `.env`:
+Copy `.env.example` to `.env`:
 
 ```bash
 cp .env.example .env
 ```
 
-Откройте `.env` и добавьте ваш API ключ:
+Open `.env` and add your API key:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
 OPENROUTER_MODEL=openai/gpt-4o-mini
 ```
 
-### 4. Получите API ключ
+### 4. Get API key
 
-1. Перейдите на [OpenRouter](https://openrouter.ai/keys)
-2. Зарегистрируйтесь или войдите
-3. Создайте новый API ключ
-4. Скопируйте ключ в `.env` файл
+1. Go to [OpenRouter](https://openrouter.ai/keys)
+2. Sign up or log in
+3. Create a new API key
+4. Copy the key to `.env` file
 
-### 5. Запустите агента
+### 5. Run the agent
 
 ```bash
 python main.py
 ```
 
-## 🎯 Доступные модели
+## 🎯 Available Models
 
-В `.env` файле вы можете выбрать модель:
+In the `.env` file you can choose a model:
 
-### Бесплатные модели
-- `openai/gpt-oss-120b:free` - бесплатная модель ([подробнее](https://openrouter.ai/openai/gpt-oss-120b:free/api))
+### Free models
+- `openai/gpt-oss-120b:free` - free model ([details](https://openrouter.ai/openai/gpt-oss-120b:free/api))
 
-### Платные модели (требуют пополнения баланса)
-- `openai/gpt-4o-mini` - быстрая и дешевая (рекомендуется)
-- `openai/gpt-4o` - более мощная модель
-- `anthropic/claude-3.5-sonnet` - отличные reasoning способности
-- `google/gemini-pro` - модель от Google
+### Paid models (require balance top-up)
+- `openai/gpt-4o-mini` - fast and cheap (recommended)
+- `openai/gpt-4o` - more powerful model
+- `anthropic/claude-3.5-sonnet` - excellent reasoning capabilities
+- `google/gemini-pro` - Google's model
 
-Полный список моделей: [OpenRouter Models](https://openrouter.ai/models)
+Full list of models: [OpenRouter Models](https://openrouter.ai/models)
 
-## 📚 Использование
+## 📚 Usage
 
-### Базовый пример
+### Basic example
 
 ```python
 from agent import Agent
 
-# Создаем агента
+# Create agent
 agent = Agent()
 
-# Отправляем сообщение
-response = agent.chat("Какое сейчас время?", thread_id="user_1")
+# Send message
+response = agent.chat("What time is it?", thread_id="user_1")
 print(response['answer'])
 ```
 
-### Агент с памятью
+### Agent with memory
 
 ```python
 from agent import Agent
 
 agent = Agent(enable_memory=True)
 
-# Разговор с контекстом
+# Conversation with context
 thread_id = "user_123"
-agent.chat("Меня зовут Алиса", thread_id=thread_id)
-agent.chat("Как меня зовут?", thread_id=thread_id)  # Помнит имя
+agent.chat("My name is Alice", thread_id=thread_id)
+agent.chat("What's my name?", thread_id=thread_id)  # Remembers the name
 ```
 
-### Кастомный агент
+### Custom agent
 
 ```python
 from agent import Agent
 from tools import calculate, get_weather
 
-# Создаем агента с выбранными инструментами
+# Create agent with selected tools
 agent = Agent(
     tools=[calculate, get_weather],
-    system_prompt="Ты полезный математический помощник",
+    system_prompt="You are a helpful math assistant",
     temperature=0.7
 )
 
-response = agent.chat("Вычисли 15 * 23", thread_id="user_1")
+response = agent.chat("Calculate 15 * 23", thread_id="user_1")
 ```
 
-## 🛠️ Доступные инструменты (Tools)
+## 🛠️ Available Tools
 
-Агент имеет доступ к следующим инструментам:
+The agent has access to the following tools:
 
-- `get_current_time()` - получить текущее время и дату
-- `calculate()` - выполнить математические вычисления
-- `get_weather()` - узнать погоду в городе
-- `count_words()` - подсчитать слова и символы в тексте
-- `search_ton_knowledge()` - поиск по базе знаний TON
+- `get_current_time()` - get current time and date
+- `calculate()` - perform mathematical calculations
+- `get_weather()` - get weather in a city
+- `count_words()` - count words and characters in text
+- `search_ton_knowledge()` - search TON knowledge base
 
-## 🔍 RAG - База знаний
+## 🔍 RAG - Knowledge Base
 
-Агент включает RAG инструмент для поиска информации в базе знаний.
+The agent includes a RAG tool for searching information in the knowledge base.
 
-### Как это работает
+### How it works
 
-1. Информация хранится в файле `knowledge.txt`
-2. При вопросе агент автоматически ищет релевантную информацию
-3. Агент использует найденную информацию для ответа
+1. Information is stored in `knowledge.txt` file
+2. When asked, the agent automatically searches for relevant information
+3. The agent uses found information to answer
 
-### Пример использования
+### Usage example
 
 ```python
 from agent import Agent
 
 agent = Agent()
 
-# Агент автоматически использует базу знаний
-response = agent.chat("Что такое Tolk?", thread_id="user_1")
+# Agent automatically uses knowledge base
+response = agent.chat("What is Tolk?", thread_id="user_1")
 print(response['answer'])
 ```
 
-### Расширение базы знаний
+### Extending the knowledge base
 
-Просто добавьте новую информацию в файл `knowledge.txt`. Агент автоматически будет использовать её при поиске.
+Simply add new information to the `knowledge.txt` file. The agent will automatically use it when searching.
 
-## ⚙️ Конфигурация
+## ⚙️ Configuration
 
-Все настройки находятся в `config.py`:
+All settings are in `config.py`:
 
 ```python
 class Config:
-    # API настройки
+    # API settings
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     OPENAI_API_BASE = "https://openrouter.ai/api/v1"
     MODEL_NAME = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
     
-    # Параметры модели
-    TEMPERATURE = 0.4  # 0.0-1.0 (выше = более креативно)
-    MAX_TOKENS = None  # None = без ограничений
+    # Model parameters
+    TEMPERATURE = 0.4  # 0.0-1.0 (higher = more creative)
+    MAX_TOKENS = None  # None = no limit
     
-    # Системный промпт
+    # System prompt
     SYSTEM_PROMPT = """..."""
 ```
 
-## 🔧 Создание своих инструментов
+## 🔧 Creating Your Own Tools
 
-### Простой инструмент
+### Simple tool
 
 ```python
 from langchain.tools import tool
 
 @tool
 def my_custom_tool(text: str) -> str:
-    """Описание того, что делает инструмент."""
-    # Ваша логика здесь
-    return f"Обработано: {text}"
+    """Description of what the tool does."""
+    # Your logic here
+    return f"Processed: {text}"
 ```
 
-### Добавление в агента
+### Adding to agent
 
-1. Откройте `tools.py`
-2. Создайте функцию с декоратором `@tool`
-3. Добавьте в функцию `get_all_tools()`:
+1. Open `tools.py`
+2. Create a function with `@tool` decorator
+3. Add to `get_all_tools()` function:
 
 ```python
 def get_all_tools():
@@ -208,65 +208,65 @@ def get_all_tools():
         get_weather,
         count_words,
         search_ton_knowledge,
-        my_custom_tool,  # <-- добавьте сюда
+        my_custom_tool,  # <-- add here
     ]
 ```
 
-## 📝 Параметры модели
+## 📝 Model Parameters
 
 ### Temperature (0.0 - 2.0)
-- `0.0` - детерминированные, предсказуемые ответы
-- `0.3-0.7` - сбалансированные (рекомендуется)
-- `1.0+` - креативные, разнообразные ответы
+- `0.0` - deterministic, predictable answers
+- `0.3-0.7` - balanced (recommended)
+- `1.0+` - creative, diverse answers
 
 ### Max Tokens
-- Ограничивает длину ответа
-- `None` - без ограничений
-- Примеры: `500`, `1000`, `2000`
+- Limits response length
+- `None` - no limit
+- Examples: `500`, `1000`, `2000`
 
-## 🧪 Интерактивный режим
+## 🧪 Interactive Mode
 
-При запуске `python main.py` доступны команды:
+When running `python main.py`, available commands:
 
-- `tools` - показать доступные инструменты
-- `log on/off` - включить/выключить логи мышления агента
-- `thread <id>` - сменить Thread ID (для разных сессий)
-- `quit` или `exit` - выход
+- `tools` - show available tools
+- `log on/off` - enable/disable agent thinking logs
+- `thread <id>` - change Thread ID (for different sessions)
+- `quit` or `exit` - exit
 
-## 📦 Зависимости
+## 📦 Dependencies
 
-- `langchain` - фреймворк для LLM приложений
-- `langchain-openai` - интеграция с OpenAI API
-- `langgraph` - граф-агенты с памятью
-- `python-dotenv` - переменные окружения
-- `requests` - HTTP запросы
+- `langchain` - framework for LLM applications
+- `langchain-openai` - OpenAI API integration
+- `langgraph` - graph agents with memory
+- `python-dotenv` - environment variables
+- `requests` - HTTP requests
 
-## 💡 Советы
+## 💡 Tips
 
-1. **Для разработки**: используйте `openai/gpt-4o-mini` (быстро и дешево)
-2. **Бесплатно**: используйте `openai/gpt-oss-120b:free`
-3. **Для продакшена**: используйте `openai/gpt-4o` или `claude-3.5-sonnet`
-4. **Память**: Thread ID позволяет вести несколько независимых разговоров
-5. **База знаний**: добавляйте в `knowledge.txt` информацию специфичную для вашей задачи
+1. **For development**: use `openai/gpt-4o-mini` (fast and cheap)
+2. **Free option**: use `openai/gpt-oss-120b:free`
+3. **For production**: use `openai/gpt-4o` or `claude-3.5-sonnet`
+4. **Memory**: Thread ID allows multiple independent conversations
+5. **Knowledge base**: add task-specific information to `knowledge.txt`
 
-## 🔒 Безопасность
+## 🔒 Security
 
-- ❗ Никогда не коммитьте `.env` файл с реальными ключами
-- ✅ Используйте `.env.example` как шаблон
-- ✅ `.env` уже добавлен в `.gitignore`
+- ❗ Never commit `.env` file with real keys
+- ✅ Use `.env.example` as template
+- ✅ `.env` is already added to `.gitignore`
 
-## 📄 Лицензия
+## 📄 License
 
-MIT License - используйте свободно в своих проектах.
+MIT License - use freely in your projects.
 
-## 🔗 Полезные ссылки
+## 🔗 Useful Links
 
 - [LangChain Documentation](https://python.langchain.com/)
 - [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
 - [OpenRouter](https://openrouter.ai/)
 - [OpenRouter Models](https://openrouter.ai/models)
-- [Бесплатная модель GPT-OSS-120B](https://openrouter.ai/openai/gpt-oss-120b:free/api)
+- [Free GPT-OSS-120B Model](https://openrouter.ai/openai/gpt-oss-120b:free/api)
 
 ---
 
-**Готовый шаблон для создания AI агентов! 🚀**
+**Ready-to-use template for creating AI agents! 🚀**
